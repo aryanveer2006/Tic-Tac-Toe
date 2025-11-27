@@ -1,0 +1,107 @@
+body {
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #232347);
+    color: #ffffff;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 40px;
+    color: #da2d2d;
+    text-shadow: 0 0 15px #ff00ff, 0 0 25px #00eaff;
+}
+
+/* Board */
+#board {
+    width: 330px;
+    height: 330px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+/* Cell Style */
+.cell {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00eaff;
+    border-radius: 15px;
+    font-size: 55px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+    /* Neon Glow */
+    box-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff inset;
+    transition: 0.25s;
+}
+
+/* Hover */
+.cell:hover {
+    background: rgba(0, 255, 255, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff inset;
+}
+
+/* X color + glow */
+.x {
+    color: #ff00ff;
+    text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+    animation: pop 0.25s ease;
+}
+
+/* O color + glow */
+.o {
+    color: #00eaff;
+    text-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff;
+    animation: pop 0.25s ease;
+}
+
+/* Pop animation when X or O appears */
+@keyframes pop {
+    0% { transform: scale(0.3); opacity: 0.2; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Win highlight glowing cells */
+.win {
+    background: rgba(255, 255, 255, 0.2);
+    animation: winGlow 1s infinite alternate;
+}
+
+@keyframes winGlow {
+    from { box-shadow: 0 0 15px #00ff99, 0 0 30px #00ff99; }
+    to   { box-shadow: 0 0 25px #00ffaa, 0 0 50px #00ffaa; }
+}
+
+/* Reset Button */
+button {
+    padding: 12px 25px;
+    font-size: 20px;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff00ff, #00eaff);
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 0 20px #ff00ff, 0 0 20px #00eaff;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #ff00ff, 0 0 30px #00eaff;
+}
+
+#status {
+    font-size: 28px;
+    margin: 15px;
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff;
+}

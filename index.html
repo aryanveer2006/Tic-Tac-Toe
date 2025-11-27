@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Tic Tac Toe</h1>
+
+    <div id="board">
+        <!-- 9 cells -->
+        {% for i in range(9) %}
+        <div class="cell" onclick="makeMove({{i}})"></div>
+        {% endfor %}
+    </div>
+
+    <p id="status"></p>
+
+    <button onclick="resetGame()">Reset Game</button>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
